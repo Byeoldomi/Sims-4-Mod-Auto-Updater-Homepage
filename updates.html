@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>업데이트 노트 &amp; 버전 아카이브 — 심즈4 모드 자동 업데이터</title>
+  <meta
+    name="description"
+    content="심즈4 모드 자동 업데이터의 버전별 업데이트 노트, SHA-256 무결성 해시값 및 이전 릴리즈 아카이브를 확인할 수 있는 페이지입니다."
+  />
+  <!-- 웹사이트 공식 아이콘(Favicon) 및 웹 앱 매니페스트 설정 -->
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <meta name="theme-color" content="#43B02A" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       상단 고정(Sticky) 반투명 글래스 헤더 (메인 페이지와 동일)
+       ==================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo" aria-label="심즈4 모드 자동 업데이터 홈">
+        <span class="plumbob-icon" aria-hidden="true"></span>
+        <span class="brand-text-wrap">
+          <span class="brand-title">심즈4 모드 자동 업데이터</span>
+          <span class="brand-subtitle">SIMS 4 MOD AUTO UPDATER</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+        <a href="index.html#intro" class="nav-link">프로그램 소개</a>
+        <a href="index.html#supported-mods" class="nav-link">지원 모드</a>
+        <a href="index.html#guide" class="nav-link">사용 가이드</a>
+        <a href="index.html#faq" class="nav-link">자주 묻는 질문</a>
+        <a href="updates.html" class="nav-link nav-link-subpage is-active">
+          업데이트 노트
+          <span class="nav-badge-new">ARCHIVE</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://forms.gle/4EDFZjatb2g8yUrx6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sim-btn sim-btn-report"
+          title="구글 폼으로 오류 및 링크 제보하기 (새 창)"
+        >
+          <span class="report-dot" aria-hidden="true"></span>
+          <span>오류 보고</span>
+        </a>
+        <a href="index.html#download" class="sim-btn sim-btn-primary">
+          <span>다운로드</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mainNav"
+          aria-label="메뉴 열기"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       업데이트 노트 아카이브 메인 영역
+       ==================================================================== -->
+  <main class="site-main">
+    <div class="container">
+      <!-- 상단: 페이지 제목('업데이트 노트'), 설명, 우측 버전별 빠른 이동 알약형 필터 버튼 -->
+      <section class="section-block updates-hero-section">
+        <div class="sim-card updates-top-bar">
+          <div class="updates-top-info">
+            <h1 class="updates-page-title">업데이트 노트</h1>
+            <p class="updates-page-desc">
+              심즈4 모드 자동 업데이터의 버전별 변경 내역, SHA-256 무결성 해시값 및 이전 버전 실행 파일을 한곳에 아카이빙했습니다.
+            </p>
+          </div>
+
+          <nav class="version-quick-nav" aria-label="버전 그룹별 필터" role="tablist">
+            <button
+              type="button"
+              class="sim-btn version-jump-btn is-active"
+              data-version-group="all"
+              role="tab"
+              aria-selected="true"
+            >
+              <span>전체 보기</span>
+            </button>
+            <!-- 상위 버전(예: v0.2.0 ~ v0.2.9) 추가 시 아래 형식으로 탭을 추가합니다:
+            <button type="button" class="sim-btn version-jump-btn" data-version-group="0.2.0" role="tab" aria-selected="false" title="v0.2.0 ~ v0.2.9 릴리즈 모아보기">
+              <span>v0.2.0</span>
+              <span class="jump-tag-latest">최신</span>
+            </button>
+            -->
+            <button
+              type="button"
+              class="sim-btn version-jump-btn"
+              data-version-group="0.1.0"
+              role="tab"
+              aria-selected="false"
+              title="v0.1.0 ~ v0.1.9 릴리즈 모아보기"
+            >
+              <span>v0.1.0</span>
+              <span class="jump-tag-latest">최신</span>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- 본문: 플럼밥 그린(#43B02A) 세로 선 + 다이아몬드(플럼밥) 마커 타임라인 -->
+      <section class="section-block" aria-label="버전별 릴리즈 타임라인">
+        <div class="release-timeline" id="releaseTimeline">
+          <!-- 1. v0.1.8.2 (최신 버전) -->
+          <article class="timeline-item" id="ver-0-1-8-2" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker is-latest" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.8.2</h2>
+                  <span class="moodlet-badge moodlet-green">최신 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-12-24">2026-12-24</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>설정의 업데이트 탭에서 새 버전이 감지되면 해당 GitHub 릴리즈 페이지를 기본 브라우저로 여는 '릴리즈 로그 보기' 버튼 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-security">보안 강화</span>
+                  <ul class="release-bullet-list">
+                    <li>릴리즈 페이지 열기 시 <code>HTTPS</code>(암호화 웹 통신 규약) 및 <code>github.com</code> 도메인 검증을 통과한 주소만 허용하도록 제한</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li>GitHub 응답, 다운로드 주소, 버전 태그 순으로 릴리즈 페이지 주소를 자동 해석하도록 보강하고, 업데이트 탭의 본문 직접 출력 제거</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.8.2 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">108be0bd25cef05a0b689de75c556016cdaf907e6b71c85714d13b3641b3d043</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="108be0bd25cef05a0b689de75c556016cdaf907e6b71c85714d13b3641b3d043"
+                    aria-label="v0.1.8.2 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.8.2/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. v0.1.8.1 -->
+          <article class="timeline-item" id="ver-0-1-8-1" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.8.1</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-12-23">2026-12-23</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-security">보안 강화</span>
+                  <ul class="release-bullet-list">
+                    <li>화면 영역에 공개하는 <code>API</code>(프로그램 간 기능 연결 인터페이스) 메서드를 863개에서 필수 15개로 축소한 경량 브리지 적용</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Sims 4 AI Chat BYOK Addon</code>에 본체·보조 파일 다중 선택 다운로드 지원 및 무공지·누적 핫픽스 파일 크기 1:1 비교 감지 복원</li>
+                    <li>다중 파일 선택 모드의 설치 판별 기준을 통일하고, 선택한 미설치 파일 유무에 따라 옵션 변경 상태를 정확히 전환하도록 개선</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li>앱 실행 시 <code>pywebview</code>(웹 화면 기반 데스크톱 창 라이브러리) 초기화 타이밍 오류 수정 및 <code>Sims 4 AI Chat BYOK Addon</code> 오분류·대표 파일 선정 오류 해결</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li><code>WW Animation - Artmiel</code> 카탈로그 신규 등록</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.8.1 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">f216aaec9705281918c607b90f28e8c119f482e38334536a8f97f987b43cdf81</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="f216aaec9705281918c607b90f28e8c119f482e38334536a8f97f987b43cdf81"
+                    aria-label="v0.1.8.1 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.8.1/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. v0.1.8 -->
+          <article class="timeline-item" id="ver-0-1-8" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.8</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-12-21">2026-12-21</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>프로그램 자체 자동 업데이트(설정 모달, 진행률 표시, 백업·자동 롤백 포함 실행 파일 교체) 및 3단계 비차단 초기 로딩 구조 도입</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-security">보안 강화</span>
+                  <ul class="release-bullet-list">
+                    <li>업데이트 파일의 <code>SHA-256</code>(파일 위변조 확인용 해시값) 무결성 검증 및 압축 해제 시 <code>Zip Slip</code>(경로 이탈 공격)·<code>Zip Bomb</code>(초고압축 용량 폭탄) 다중 차단 적용</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li>일일 스캔 캐시를 <code>SQLite</code>(경량 로컬 데이터베이스)로 전환하고, 로컬 파일 변경 지문을 감지해 당일 변경 시 자동 재스캔 지원</li>
+                    <li>공유 압축 파일 단일 추출, 택1·다중 선택 옵션 판별 고도화, 배포 채널 용어 '선배포' 통일 및 배포 압축 패키징 자동화</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li>병렬 스캔 중 매니페스트(모드 정보 목록 파일) 동시 읽기·쓰기 경합 및 손상 방지, 빈 경로·현재 폴더 오인식 차단 및 카탈로그 오매칭 수정</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li>일반 모드 50종(<code>Pose Player</code>, <code>SimCity Loans</code>, <code>Refreshed Main Menu 3</code>, <code>midnitetech</code> 직업 모드 등) 및 <code>WW Animation</code> 7종 신규 등록</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-update">모드 업데이트</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Sims 4 AI Chat</code>(v2.9.0), <code>BYOK Addon</code>(v2.8.1), <code>Perverted Expansion Pack</code>(선배포 v4.9.0), <code>바람별 통합한글화모드</code>(V99 시리즈), <code>Drama Generator</code>(v1.24) 등 최신화 및 <code>RPO</code> 무료 공개 전환 반영</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.8 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">b2369195d969b004f54217b5988f4c76480bb3f1b990e850fb0ae804a50e04d9</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="b2369195d969b004f54217b5988f4c76480bb3f1b990e850fb0ae804a50e04d9"
+                    aria-label="v0.1.8 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.8/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. v0.1.7 -->
+          <article class="timeline-item" id="ver-0-1-7" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.7</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-12-05">2026-12-05</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Perverted Expansion Pack</code>(무료/선배포 채널 선택), <code>Twister Game Mod</code>, <code>Grab Ice Cream From Fridge</code>, <code>Take It Off</code> 전용 옵션·애드온 선택 창 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-security">보안 강화</span>
+                  <ul class="release-bullet-list">
+                    <li><code>modsfire.com</code> 관련 항목·파서 전면 제거 및 카탈로그 로딩·다운로드·리다이렉트(경로 재이동) 전 구간 이중 도메인 차단 로직 적용</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li>원격·로컬 해시 대조 기반 최신 상태 판정 도입, 단일 게시글 다중 파일 선별 업데이트 및 진단 화면의 '링크 오류'·'충돌·중복' 탭 분리</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li><code>T.O.O.L</code>과 <code>All Scenarios</code> 항목 분리 및 교차 오인식 차단, <code>ModGuard</code> 링크 교정, <code>파이 메뉴 정렬 모드</code> 및 <code>WW Animation</code>(0nizu, AWSOME) 반복 업데이트 감지 오류 수정</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li>일반 모드 56종(<code>T.O.O.L</code>, <code>All Scenarios</code>, <code>ModGuard</code>, <code>Down-In-Simsland</code>, <code>sims4me</code>, <code>midnitetech</code>, <code>LittleMsSam</code> 모드 등) 및 <code>WW Animation</code> 8종 신규 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-update">모드 업데이트</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Sims 4 AI Chat</code>(v2.7.0), <code>BYOK Addon</code>(v2.7.0 (핫픽스)), <code>Heat Up Leftovers</code>, <code>Better Nanny</code>, <code>Martial Arts Mod</code>(v2.1), <code>Males Interactions</code>(v2.0), <code>바람별 통합한글화모드</code> 최신화</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.7 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">69fca5e8429577bfffc72e921f98fc5b824a5b6394c47cf68f5102366abc5c11</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="69fca5e8429577bfffc72e921f98fc5b824a5b6394c47cf68f5102366abc5c11"
+                    aria-label="v0.1.7 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.7/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. v0.1.6 -->
+          <article class="timeline-item" id="ver-0-1-6" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.6</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-11-29">2026-11-29</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>특정 하위 폴더 지정 스캔, <code>WW 애니메이션</code> 바이너리(이진 데이터) 정밀 구분·전용 배지·다중 선택 및 2단계 오버레이 덮어쓰기 업데이트 지원</li>
+                    <li><code>More Columns in CAS</code>, <code>First Impressions</code>, <code>RPO</code>, <code>WickedWhims</code>, <code>생활 구매 향상 모드</code>, <code>simkatu</code> 택1 모드 8종에 채널·옵션 선택 창 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li>전용 프로그램 아이콘 및 창 크기 조절 지원, 최신 완료 모드 목록 제외, 진단 화면 탭 분리, 숫자 버전 미표기 모드의 날짜 버전 표기 통일</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li>버전 포함 파일명 중복 다운로드 및 일반 <code>CC</code>(사용자 제작 아이템) 충돌 오탐 수정, <code>XML 인젝터</code> 오인식 덮어쓰기 및 19개 개별 모드 로컬 버전·링크 표기 오류 수정</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li>일반 모드 43종(<code>simkatu</code> 35종, <code>Down-In-Simsland</code>, <code>Kuttoe</code>, <code>바람별</code> 기능 모드 등) 및 <code>WW Animation</code> 18종 신규 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-update">모드 업데이트</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Lumpinou's Toolbox</code>(v6), <code>Sims 4 AI Chat</code>(v2.6.1), <code>BYOK Addon</code>(v2.6.1 (핫픽스)), <code>바람별 통합한글화모드</code> 5종 최신화</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.6 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">a9c426c92c6daa6834180f48eebeb53a58c05508b65087939ad38f07301ca7a4</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="a9c426c92c6daa6834180f48eebeb53a58c05508b65087939ad38f07301ca7a4"
+                    aria-label="v0.1.6 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.6/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. v0.1.5 -->
+          <article class="timeline-item" id="ver-0-1-5" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.5</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-11-23">2026-11-23</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>심즈4 감성 글래스모피즘(반투명 유리 질감) <code>GUI</code>(그래픽 사용자 인터페이스), 무드렛 4색 상태 대시보드, 실시간 검색, 플로팅 실행 버튼 및 단일 <code>.exe</code> 배포·<code>SHA-256</code> 검증 지원</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-security">보안 강화</span>
+                  <ul class="release-bullet-list">
+                    <li>압축 해제 전 경로 이탈(<code>Zip Slip</code>)·위험 실행 확장자 차단, 안전 확장자(<code>.package</code>, <code>.ts4script</code>) 화이트리스트(허용 목록) 설치, <code>HTTPS</code> 전용 통신 및 엄격한 <code>SSL/TLS</code> 인증서 검증 적용</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li>일일 스캔 캐시 도입, <code>CC</code> 폴더 가지치기 탐색으로 로컬 스캔 속도 30~40배 단축, EA App·Steam 자동 게임 실행 및 누적 핫픽스 파일 크기 감지 지원</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li><code>MCCC</code> 2중 분리 표시, <code>PRIO</code> 공용 폴더 오인식, <code>ModTheSims</code> 사이드바 날짜 오추출, <code>Child Birth</code> 등 다중 파일 모드 업데이트 누락 및 구버전 잔존 파일 충돌 해결</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li><code>FrequentlyBasic</code> 5종, <code>UTOPYA</code> 7종, <code>Martial Arts Mod</code>, <code>Letter to Father Winter</code> 등 신규 모드 14종 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-update">모드 업데이트</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Chat Pack</code>(v2), <code>RPO</code>(v3 선배포), <code>Sims 4 AI Chat BYOK Addon</code>(v2.5.5) 및 <code>MCCC</code>·조명 모드 등 다수 카탈로그 최신화</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.5 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">af7903377d6317b717086ddbe76d9e687c97e4d18acae12f828a5e84766556c7</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="af7903377d6317b717086ddbe76d9e687c97e4d18acae12f828a5e84766556c7"
+                    aria-label="v0.1.5 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.5/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. v0.1.4 -->
+          <article class="timeline-item" id="ver-0-1-4" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.4</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-11-16">2026-11-16</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>스크립트 없는 <code>.package</code>·한글화 폴더 개별 스캔, 상세 진단 리포트(<code>scan_report.txt</code>) 생성 및 비설치 테스트(<code>dev</code>/<code>test</code>) 모드 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Pandasama</code> 공식 사이트·<code>Postype</code> 연동 및 <code>Patreon</code> 다중 첨부·Box 링크 다운로드 정확도 향상</li>
+                    <li>날짜 기반 버전 <code>v</code> 접두사 오류 제거, 알파(<code>a0.5</code>)·자릿수 상이 버전 비교 보강 및 부지·심 파일 포함 <code>.zip</code> 검증 지원</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li>일반 모드 13종(<code>Drama Generator</code>, <code>Child Birth</code>, <code>Divine Ascension Mod</code>, <code>Ride Together</code>, <code>Law and Disorder</code>, <code>WonderfulWhims</code>, <code>NV Games</code> 7종) 및 다중·번들 모드 5종(<code>Lumpinou</code> 3종, <code>바람별</code> 한글화 시리즈) 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-update">모드 업데이트</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Sims 4 AI Chat</code>(v2.5.0), <code>lot51 Core Library</code>(v1.43.1), <code>LittleMsSam</code> 3종, <code>Personality Please!</code>, <code>Walking Bounce</code> 등 14종 메타데이터·날짜 최신화</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.4 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">4872adbf2fb8f64b259f72505c452b85cfbde5340b1f04c760a1e05c299141ea</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="4872adbf2fb8f64b259f72505c452b85cfbde5340b1f04c760a1e05c299141ea"
+                    aria-label="v0.1.4 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.4/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. v0.1.3 -->
+          <article class="timeline-item" id="ver-0-1-3" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.3</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-11-11">2026-11-11</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>다중 파일 분할 배포 모드 일괄 다운로드(<code>Volleyball Mod</code>, <code>Twister Game Mod</code>) 및 택1 에디션·배율 선택 메뉴(<code>Political World</code>, <code>Fitness Controls Limits</code>) 추가</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li><code>MediaFire</code> 및 지연 로딩 다운로드 링크 직접 추출 보강, <code>mods_manifest.json</code>의 <code>UTF-8 BOM</code>(파일 인코딩 식별 표시) 호환 처리 및 <code>vv185k</code> 중복 접두사 정규화</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li>워드프레스 배포처의 <code>403 Forbidden</code>(접근 거부 오류) 차단 해소 및 <code>Fitness Controls</code> 업데이트 시 발생하던 코드 참조 오류 수정</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Volleyball Mod</code>, <code>Twister Game Mod</code>, <code>Political World</code>, <code>Aliens Reloaded</code>, <code>LittleMsSam</code> 3종, <code>Flavored Memories</code> 등 8종 신규 등록</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.3 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">97cec93e5b5cea37b167ff4a1d5ccba6315a81091f9635cfdbc208890a8dfb76</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="97cec93e5b5cea37b167ff4a1d5ccba6315a81091f9635cfdbc208890a8dfb76"
+                    aria-label="v0.1.3 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.3/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. v0.1.2 -->
+          <article class="timeline-item" id="ver-0-1-2" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.2</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-11-08">2026-11-08</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>파일 수정 없이 로컬 버전과 웹 최신 버전만 표로 비교하고 배포 페이지를 일괄 열기할 수 있는 '모드 업데이트 필요 여부 확인' 전용 메뉴 신설 및 메인 메뉴 재구성</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li>스크립트 내부 바이트코드(컴파일된 중간 코드) 버전 정밀 추출, 원격 ZIP 헤더 <code>CRC32</code>(파일 오류 검출용 체크섬) 무다운로드 검증, 네이버 블로그 첨부파일 직접 감지 및 모드 식별명·제작자 표기 정리</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li><code>UI Cheats Extension</code> v1.59.1 핫픽스 감지 보정, <code>Passionate Gifts</code> 내장 버전 덮어쓰기 방지, <code>More CAS Columns</code> 게임 패치 버전 오감지 및 <code>CurseForge</code>/<code>Patreon</code> 오감지 수정</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-update">모드 업데이트</span>
+                  <ul class="release-bullet-list">
+                    <li><code>Sims 4 AI Chat</code>(v2.4.0) 공식 링크 최신화, <code>MCCC</code>·<code>MC Woohoo</code> 링크 분리 매칭 및 <code>BYOK Addon</code> 링크 교정</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.2 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">c0544bbf9ec395cf007ffd8ee88eefb7c56836f29dd06dd3b745984793780952</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="c0544bbf9ec395cf007ffd8ee88eefb7c56836f29dd06dd3b745984793780952"
+                    aria-label="v0.1.2 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.2/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. v0.1.1 -->
+          <article class="timeline-item" id="ver-0-1-1" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.1</h2>
+                  <span class="moodlet-badge moodlet-blue">이전 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-11-07">2026-11-07</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-improve">기능 개선</span>
+                  <ul class="release-bullet-list">
+                    <li><code>MCCC</code> 본체와 <code>MC Woohoo</code> 전용 다운로드 링크 분리 매칭, <code>AI Chat BYOK Addon</code> 공식 링크 교정 및 백업 경로 상대 경로 정규화·타 PC <code>Mods</code> 폴더 자동 재탐색으로 이식성 개선</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-fix">버그 수정</span>
+                  <ul class="release-bullet-list">
+                    <li>동일 폴더에 여러 모드가 함께 있을 때 고정 <code>URL</code>(웹 주소)이 서로 덮어씌워지던 간섭 오류 해결</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.1 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">05da1f20c052326f57181d00f4ee4883d4144e750b53b91515779f98490a4394</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="05da1f20c052326f57181d00f4ee4883d4144e750b53b91515779f98490a4394"
+                    aria-label="v0.1.1 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.1/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. v0.1.0 -->
+          <article class="timeline-item" id="ver-0-1-0" data-version-group="0.1.0">
+            <span class="timeline-plumbob-marker" aria-hidden="true"></span>
+            <div class="sim-card release-version-card">
+              <div class="release-card-header">
+                <div class="release-version-meta">
+                  <h2 class="release-version-number">v0.1.0</h2>
+                  <span class="moodlet-badge moodlet-orange">최초 정식 릴리즈</span>
+                </div>
+                <time class="release-date" datetime="2026-11-06">2026-11-06</time>
+              </div>
+
+              <div class="release-change-groups">
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-new">신규 기능</span>
+                  <ul class="release-bullet-list">
+                    <li>일반 <code>Documents</code>·<code>OneDrive</code> 내 <code>Mods</code> 폴더 자동 감지 및 1단계 모드 목록 스캔, <code>.ts4script</code> 1단계 초과 깊이 제한 사전 경고, 업데이트 전 날짜별 자동 백업 기능 구현</li>
+                    <li>설치된 스크립트·한글화 모드 실시간 동적 메뉴, 중복 파일 감지 및 3단계 정밀 엔진 기반 공식 배포처(<code>CurseForge</code>, <code>Patreon</code>, <code>Itch.io</code>, <code>ModTheSims</code> 등) 자동 추출 지원</li>
+                  </ul>
+                </div>
+
+                <div class="release-change-group">
+                  <span class="change-badge change-badge-mod-add">모드 추가</span>
+                  <ul class="release-bullet-list">
+                    <li>초기 핵심 지원 모드(<code>MCCC</code>, <code>WickedWhims</code>, <code>바람별 한글화 모드</code>) 감지 및 무료 자동 다운로드·선배포(후원 전용) 안내 정책 적용</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="release-card-footer">
+                <div class="release-hash-box" aria-label="v0.1.0 SHA-256 해시값">
+                  <div class="release-hash-content">
+                    <span class="release-hash-label">SHA-256 해시값 (ZIP)</span>
+                    <code class="release-hash-code">eebeaedaab368dcd1194599fc77068fb3942ec8dc618524cd1aaf6a2f5d720f3</code>
+                  </div>
+                  <button
+                    type="button"
+                    class="sim-btn release-hash-copy-btn"
+                    data-copy-hash="eebeaedaab368dcd1194599fc77068fb3942ec8dc618524cd1aaf6a2f5d720f3"
+                    aria-label="v0.1.0 SHA-256 해시값 복사"
+                  >
+                    <span class="copy-btn-text">복사</span>
+                  </button>
+                </div>
+
+                <a
+                  href="https://github.com/Byeoldomi/Sims-4-Mod-Auto-Updater/releases/download/v0.1.0/Sims.4.Mod.Auto.Updater.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sim-btn sim-btn-glass release-download-btn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>이 버전 다운로드</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       반투명 카드 스타일의 하단 푸터 (메인 페이지와 동일)
+       ==================================================================== -->
+  <footer class="sim-card site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <span class="plumbob-icon" aria-hidden="true"></span>
+          <span class="brand-text-wrap">
+            <span class="brand-title">심즈4 모드 자동 업데이터</span>
+            <span class="brand-subtitle">OFFICIAL DISTRIBUTION &amp; ARCHIVE</span>
+          </span>
+        </a>
+        <p class="footer-brand-desc">
+          심즈4 유저들의 쾌적한 심즈 라이프를 위한 오픈 커뮤니티 기반 모드 버전 관리 및 자동 업데이트 도구입니다.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="외부 채널 및 지원 링크">
+        <a
+          href="https://forms.gle/4EDFZjatb2g8yUrx6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-pill-link link-report"
+        >
+          <span class="report-dot" style="width:8px;height:8px;border-radius:50%;background:var(--enraged-red);display:inline-block;"></span>
+          <span>오류 보고 (구글 폼)</span>
+        </a>
+        <a
+          href="https://blog.naver.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-pill-link link-blog"
+        >
+          <span>개발자 블로그</span>
+        </a>
+        <a
+          href="https://github.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-pill-link link-github"
+        >
+          <span>깃허브 (GitHub)</span>
+        </a>
+        <a
+          href="https://www.patreon.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-pill-link link-patreon"
+        >
+          <span>패트리온 (Patreon)</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 심즈4 모드 자동 업데이터 (Sims 4 Mod Auto Updater). All rights reserved.</p>
+      <p class="footer-disclaimer">
+        본 프로젝트는 비공식 팬 메이드 유틸리티이며, Electronic Arts Inc. 또는 Maxis와 제휴하거나 승인받은 공식 제품이 아닙니다.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

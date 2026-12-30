@@ -1,0 +1,23 @@
+{
+  "name": "심즈 4 모드 자동 업데이터",
+  "short_name": "심즈4 업데이터",
+  "description": "심즈 4 모드의 최신 버전 확인, 자동 백업 및 원클릭 업데이트를 지원하는 공식 소개 페이지입니다.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EBF5FA",
+  "theme_color": "#43B02A",
+  "icons": [
+    {
+      "src": "./android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
